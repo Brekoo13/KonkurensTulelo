@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konkurens Programozás — Teljes ZH Felkészítő</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Mobil háttérfedés -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="closeMobileSidebar()"></div>
+
+  <!-- Bal oldali témaváltó sáv -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <div>
+          <div class="brand-title">Konkurens Java</div>
+          <div class="brand-subtitle">Teljes féléves ZH tanulóoldal</div>
+        </div>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-top">
+          <span id="progress-label">Haladás: 0 / 11 kész</span>
+          <span id="progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="search-wrapper">
+      <div class="search-input-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="Keresés (pl. BlockingQueue)..."
+          autocomplete="off"
+        />
+        <kbd class="search-kbd">/</kbd>
+      </div>
+    </div>
+
+    <ul class="nav-list" id="nav-list"></ul>
+
+    <div class="sidebar-footer">
+      <button class="theme-toggle" id="theme-toggle-btn" onclick="toggleTheme()">
+        🌙 Sötét olvasómód
+      </button>
+    </div>
+  </aside>
+
+  <!-- Fő olvasófelület -->
+  <div class="main-wrapper">
+    <div class="mobile-topbar">
+      <button class="menu-btn" onclick="openMobileSidebar()">☰ Témakörök</button>
+      <strong style="font-size: 0.92rem;">Konkurens ZH</strong>
+      <button class="menu-btn" onclick="toggleTheme()">🌓</button>
+    </div>
+
+    <main class="content-container" id="content-container">
+      <!-- Dinamikusan töltődik be az aktuális témakör -->
+    </main>
+  </div>
+
+  <script src="highlighter.js"></script>
+  <script src="topics-1.js"></script>
+  <script src="topics-2.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
