@@ -1,0 +1,272 @@
+/* Vizsga kérdésbank — gyakorlókártyák (exam-bank.js) */
+.section-card[hidden],
+.eb-card[hidden],
+.eb-empty[hidden] {
+  display: none !important;
+}
+
+.eb-panel {
+  margin-top: 18px;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+}
+
+.eb-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.eb-stat.known { color: var(--success); }
+.eb-stat.unknown { color: var(--danger); }
+.eb-stat.total { margin-left: auto; color: var(--text-muted); font-weight: 500; }
+
+.eb-progress-track {
+  display: flex;
+  height: 8px;
+  margin: 12px 0 16px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--border-subtle);
+}
+
+.eb-progress-known { background: var(--success); transition: width 0.25s; }
+.eb-progress-unknown { background: var(--danger); transition: width 0.25s; }
+
+.eb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.eb-filter-group,
+.eb-action-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.eb-chip,
+.eb-action {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+
+.eb-action { border-radius: var(--radius-sm); }
+
+.eb-chip:hover,
+.eb-action:hover {
+  border-color: var(--accent);
+  color: var(--text-accent);
+}
+
+.eb-chip.active,
+.eb-action.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.eb-action.danger:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.eb-footnote {
+  margin-top: 14px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.eb-empty {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  font-size: 0.9rem;
+}
+
+.eb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.eb-card {
+  position: relative;
+  padding: 18px 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--border-strong);
+  background: var(--bg-surface);
+  transition: border-color 0.15s;
+}
+
+.eb-card.is-known { border-left-color: var(--success); }
+.eb-card.is-unknown { border-left-color: var(--danger); }
+
+.eb-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.78rem;
+}
+
+.eb-num {
+  font-weight: 800;
+  color: var(--text-accent);
+  font-size: 0.9rem;
+}
+
+.eb-src {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--text-accent);
+  font-weight: 600;
+}
+
+.eb-status {
+  margin-left: auto;
+  font-weight: 700;
+}
+
+.eb-card.is-known .eb-status { color: var(--success); }
+.eb-card.is-unknown .eb-status { color: var(--danger); }
+
+.eb-q {
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+.eb-card .code-block { margin: 12px 0 4px; }
+
+.eb-reveal-btn {
+  margin-top: 12px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--accent);
+  background: var(--accent-soft);
+  color: var(--text-accent);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.eb-reveal-btn:hover { background: var(--bg-active); }
+
+.eb-answer-wrap { display: none; margin-top: 12px; }
+.eb-card.is-open .eb-answer-wrap { display: block; }
+.eb-card.is-open .eb-reveal-btn { display: none; }
+
+.eb-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.eb-answer {
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.eb-answer .eb-label { color: var(--success); }
+
+.eb-why {
+  margin-top: 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.eb-why .eb-label { color: var(--info); }
+
+.eb-note {
+  margin-top: 10px;
+  padding: 9px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.eb-grade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.eb-grade-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.eb-grade-btn {
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+
+.eb-grade-btn.known:hover,
+.eb-grade-btn.known.active {
+  border-color: var(--success);
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.eb-grade-btn.unknown:hover,
+.eb-grade-btn.unknown.active {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+@media (max-width: 900px) {
+  .eb-card { padding: 15px 16px; }
+  .eb-stat.total { margin-left: 0; }
+  .eb-toolbar { flex-direction: column; }
+}

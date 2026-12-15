@@ -305,6 +305,9 @@ window.selectTopic = function (topicId, scrollToSectionId = null) {
 
   renderSidebar();
 
+  // Interaktív témakörök (pl. vizsga kérdésbank) állapotának visszatöltése
+  if (typeof topic.onRender === 'function') topic.onRender();
+
   if (scrollToSectionId) {
     const target = document.getElementById(`sec-${scrollToSectionId}`);
     if (target) {
